@@ -31,10 +31,10 @@
   <g class="flick">
   <text x="34" y="44" class="no">ARCHIVE // 02</text>
   <text x="546" y="44" text-anchor="end" class="acc">▮ ACCESS</text>
-  <text x="34" y="78" class="t" filter="url(#glow)">GALAXY &amp; TELESCOPE</text>
-  <text x="34" y="106" class="d">VFX Graph demo with an animated</text>
-  <text x="34" y="126" class="d">telescope effect.</text>
-  <text x="34" y="152" class="no">VFX // HDRP</text>
+  <text x="34" y="78" class="t" filter="url(#glow)">NANINOVEL TIMER</text>
+  <text x="34" y="106" class="d">Countdown timer for choices:</text>
+  <text x="34" y="126" class="d">@setTimer + goto when time runs out.</text>
+  <text x="34" y="152" class="no">TOOL // NANINOVEL</text>
 </g>
   <rect class="grain" x="-40" y="-40" width="660" height="250" filter="url(#noise)"/>
   <rect width="580" height="170" fill="url(#scan)"/>
