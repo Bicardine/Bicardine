@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="150" viewBox="0 0 1200 150">
+  <defs>
+    <linearGradient id="a" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#3a0208"/><stop offset="1" stop-color="#b30d1a" stop-opacity=".6"/>
+    </linearGradient>
+    <linearGradient id="b" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#5c030c"/><stop offset="1" stop-color="#ff1f2d"/>
+    </linearGradient>
+    <clipPath id="f"><rect width="1200" height="150" rx="18"/></clipPath>
+  </defs>
+  <style>
+    .w1 { animation: d 13s linear infinite; }
+    .w2 { animation: d 8s linear infinite reverse; }
+    @keyframes d { from { transform: translateX(0); } to { transform: translateX(-1200px); } }
+    .t { font: 700 17px 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; letter-spacing: 8px; fill: #fff; animation: br 2.5s ease-in-out infinite alternate; }
+    @keyframes br { from { opacity: .55; } to { opacity: 1; } }
+  </style>
+  <g clip-path="url(#f)">
+    <path class="w1" d="M0 60 Q200.0 44 400.0 60 Q600.0 76 800.0 60 Q1000.0 44 1200.0 60 Q1400.0 76 1600.0 60 Q1800.0 44 2000.0 60 Q2200.0 76 2400.0 60 L2400 150 L0 150 Z" fill="url(#a)"/>
+    <path class="w2" d="M0 82 Q150.0 70 300.0 82 Q450.0 94 600.0 82 Q750.0 70 900.0 82 Q1050.0 94 1200.0 82 Q1350.0 70 1500.0 82 Q1650.0 94 1800.0 82 Q1950.0 70 2100.0 82 Q2250.0 94 2400.0 82 L2400 150 L0 150 Z" fill="url(#b)"/>
+    <text x="600" y="125" text-anchor="middle" class="t">THANKS FOR STOPPING BY  ✦</text>
+  </g>
+</svg>
