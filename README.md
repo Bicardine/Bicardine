@@ -1,5 +1,5 @@
 <p align="center"><img src="./assets/boot.svg" width="100%" alt="BICARDINE — incoming transmission"/></p>
-<p align="center"><img src="./assets/dossier.svg" width="100%" alt="Personnel file: Bicardine, Unity programmer"/></p>
+<p align="center"><img src="./assets/dossier.svg" width="100%" alt="Personnel file: Bicardine, software developer"/></p>
 <p align="center">
   <a href="https://github.com/Bicardine/VFX-SHADER-GRAPH-Magic-Fire-Book"><img src="./assets/archive-01.svg" width="49%" alt="Magic Fire Book"/></a>
   <a href="https://github.com/Bicardine/VFX-GRAPH-Galaxy-and-telescope-effect"><img src="./assets/archive-02.svg" width="49%" alt="Galaxy &amp; Telescope"/></a>
