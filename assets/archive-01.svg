@@ -30,7 +30,7 @@
   <g clip-path="url(#scr)">
   <g class="flick">
   <text x="34" y="44" class="no">ARCHIVE // 01</text>
-  <text x="546" y="44" text-anchor="end" class="acc"><tspan class="blink">▮</tspan> ACCESS</text>
+  <text x="546" y="44" text-anchor="end" class="acc">▮ ACCESS</text>
   <text x="34" y="78" class="t" filter="url(#glow)">MAGIC FIRE BOOK</text>
   <text x="34" y="106" class="d">Shader Graph + VFX Graph demo:</text>
   <text x="34" y="126" class="d">an old book burning with magic fire.</text>

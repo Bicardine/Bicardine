@@ -68,7 +68,7 @@
       <text x="430" y="320" class="k">STATUS</text><rect x="430" y="329" width="700" height="1" fill="#2c0a0d"/>
       <text x="640" y="320" class="v" fill="#f0d9d2">RECURSION THAT NEVER ENDS <tspan class="rec" fill="#ff2b2b">↻</tspan></text></g><g class="row" style="animation-delay:1.84s">
       <text x="430" y="353" class="k">CONTRACTS</text><rect x="430" y="362" width="700" height="1" fill="#2c0a0d"/>
-      <text x="640" y="353" class="v blink" fill="#ff2b2b">SUSPENDED</text></g><g class="row" style="animation-delay:2.06s">
+      <text x="640" y="353" class="v" fill="#f0d9d2">STUDIO · FULL-TIME <tspan fill="#ff2b2b">· OPEN TO OFFERS</tspan></text></g><g class="row" style="animation-delay:2.06s">
       <text x="430" y="386" class="k">CONTACT</text><rect x="430" y="395" width="700" height="1" fill="#2c0a0d"/>
       <text x="640" y="386" class="v" fill="#f0d9d2">DISCORD  @Bicardine</text></g>
   <text x="1004" y="436" class="k" text-anchor="end">SIGNAL</text>
