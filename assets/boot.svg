@@ -13,8 +13,6 @@
     <linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#ff2b2b" stop-opacity="0"/><stop offset=".15" stop-color="#ff2b2b"/><stop offset=".85" stop-color="#ff2b2b"/><stop offset="1" stop-color="#ff2b2b" stop-opacity="0"/></linearGradient>
   </defs>
   <style>
-    .flick { animation: flick 4s steps(1) infinite; }
-    @keyframes flick { 0%{opacity:1} 7%{opacity:.88} 8%{opacity:1} 47%{opacity:.94} 48%{opacity:1} 71%{opacity:.85} 72%{opacity:1} }
     .band { animation: band 7s linear infinite; }
     @keyframes band { from { transform: translateY(-140px); } to { transform: translateY(620px); } }
     .grain { animation: grain .5s steps(1) infinite; }

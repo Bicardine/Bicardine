@@ -8,8 +8,6 @@
     <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .2  0 0 0 0 .2  0 0 0 .09 0"/></filter>
 <clipPath id="scr"><rect x="10" y="10" width="1180" height="110" rx="20"/></clipPath><clipPath id="etc0"><rect x="408" y="50.0" width="0" height="30.0"><animate attributeName="width" dur="8.40s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.00714;0.01429;0.02143;0.02857;0.03571;0.04286;0.05;0.05714;0.06429;0.07143;0.07857;0.08571;0.09286;0.1;0.10714;0.11429;0.12143;0.12857;0.13571;0.14286;0.15;0.15714;0.45476" values="0.0;12.0;24.0;36.0;48.0;60.0;72.0;84.0;96.0;108.0;120.0;132.0;144.0;156.0;168.0;180.0;192.0;204.0;216.0;228.0;240.0;252.0;264.0;0.0"/></rect></clipPath><clipPath id="etc1"><rect x="408" y="50.0" width="0" height="30.0"><animate attributeName="width" dur="8.40s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.50357;0.51071;0.51786;0.525;0.53214;0.53929;0.54643;0.55357;0.56071;0.56786;0.575;0.58214;0.58929;0.59643;0.60357;0.61071;0.61786;0.625;0.63214;0.63929;0.64643;0.65357;0.66071;0.95833" values="0.0;12.0;24.0;36.0;48.0;60.0;72.0;84.0;96.0;108.0;120.0;132.0;144.0;156.0;168.0;180.0;192.0;204.0;216.0;228.0;240.0;252.0;264.0;276.0;0.0"/></rect></clipPath></defs>
   <style>
-    .flick { animation: flick 4s steps(1) infinite; }
-    @keyframes flick { 0%{opacity:1} 7%{opacity:.88} 8%{opacity:1} 47%{opacity:.94} 48%{opacity:1} 71%{opacity:.85} 72%{opacity:1} }
     .band { animation: band 7s linear infinite; }
     @keyframes band { from { transform: translateY(-140px); } to { transform: translateY(620px); } }
     .grain { animation: grain .5s steps(1) infinite; }

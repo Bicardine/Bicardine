@@ -8,12 +8,11 @@
     <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .2  0 0 0 0 .2  0 0 0 .09 0"/></filter>
 <clipPath id="scr"><rect x="10" y="10" width="1180" height="440" rx="20"/></clipPath>
     <filter id="redtone"><feColorMatrix type="matrix" values=".55 .45 .1 0 .02  .08 .1 .02 0 0  .08 .1 .02 0 0  0 0 0 1 0"/><feComponentTransfer><feFuncR type="gamma" exponent=".8" amplitude="1.15"/></feComponentTransfer></filter>
+    <clipPath id="tk"><rect x="640" y="378" width="490" height="26"/></clipPath>
     <clipPath id="ph"><rect x="60" y="92" width="320" height="320"/></clipPath>
     <linearGradient id="sweep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff2b2b" stop-opacity="0"/><stop offset="1" stop-color="#ff2b2b" stop-opacity=".55"/></linearGradient>
   </defs>
   <style>
-    .flick { animation: flick 4s steps(1) infinite; }
-    @keyframes flick { 0%{opacity:1} 7%{opacity:.88} 8%{opacity:1} 47%{opacity:.94} 48%{opacity:1} 71%{opacity:.85} 72%{opacity:1} }
     .band { animation: band 7s linear infinite; }
     @keyframes band { from { transform: translateY(-140px); } to { transform: translateY(620px); } }
     .grain { animation: grain .5s steps(1) infinite; }
@@ -35,6 +34,8 @@
     .note { font: 14px Consolas, 'DejaVu Sans Mono', 'Courier New', monospace; fill: #9e2a30; letter-spacing: 1px; }
     .red { animation: red 6s steps(1) infinite; }
     @keyframes red { 0%,92%,100% { fill: #ff2b2b; } 93%,96% { fill: #0b0204; } }
+    .tick { animation: tick 21s linear infinite; }
+    @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-1595px); } }
   </style>
   <rect width="1200" height="460" rx="26" fill="#120607"/>
   <rect x="10" y="10" width="1180" height="440" rx="20" fill="url(#phos)" stroke="#2b0d10" stroke-width="2"/>
@@ -53,20 +54,38 @@
   </g>
   <text x="60" y="438" class="k">IMG-01 // MATCH <tspan fill="#ff2b2b">98.7%</tspan></text>
   <g class="row" style="animation-delay:0.30s">
-      <text x="430" y="134" class="k">FUNCTION</text><rect x="430" y="143" width="700" height="1" fill="#2c0a0d"/>
-      <text x="640" y="134" class="v" fill="#f0d9d2">SOFTWARE DEVELOPER</text></g><g class="row" style="animation-delay:0.52s">
-      <text x="430" y="174" class="k">DOMAINS</text><rect x="430" y="183" width="700" height="1" fill="#2c0a0d"/>
-      <text x="640" y="174" class="v" fill="#f0d9d2">GAMES · APPS · TELEGRAM BOTS</text></g><g class="row" style="animation-delay:0.74s">
-      <text x="430" y="214" class="k">SPECIALTY</text><rect x="430" y="223" width="700" height="1" fill="#2c0a0d"/>
-      <text x="640" y="214" class="v" fill="#f0d9d2">UNITY · VFX · SHADERS · CLOUD CI</text></g><g class="row" style="animation-delay:0.96s">
-      <text x="430" y="254" class="k">TOOLS</text><rect x="430" y="263" width="700" height="1" fill="#2c0a0d"/>
-      <text x="640" y="254" class="v" fill="#f0d9d2">C# · RIDER · SPINE · GIT</text></g><g class="row" style="animation-delay:1.18s">
-      <text x="430" y="294" class="k">STATUS</text><rect x="430" y="303" width="700" height="1" fill="#2c0a0d"/>
-      <text x="640" y="294" class="v" fill="#f0d9d2">RECURSION THAT NEVER ENDS <tspan class="rec" fill="#ff2b2b">↻</tspan></text></g><g class="row" style="animation-delay:1.40s">
-      <text x="430" y="334" class="k">CONTRACTS</text><rect x="430" y="343" width="700" height="1" fill="#2c0a0d"/>
-      <text x="640" y="334" class="v" fill="#f0d9d2">STUDIO · FULL-TIME</text></g><g class="row" style="animation-delay:1.62s">
-      <text x="430" y="374" class="k">CONTACT</text><rect x="430" y="383" width="700" height="1" fill="#2c0a0d"/>
-      <text x="640" y="374" class="v" fill="#f0d9d2">DISCORD  @Bicardine</text></g>
+      <text x="430" y="110" class="k">DOMAINS</text><rect x="430" y="119" width="700" height="1" fill="#2c0a0d"/>
+      <text x="640" y="110" class="v" fill="#f0d9d2">GAMES · SOFTWARE · APPS · BOTS</text></g>
+  <g class="row" style="animation-delay:0.50s">
+      <text x="430" y="142" class="k">LANGUAGES</text><rect x="430" y="151" width="700" height="1" fill="#2c0a0d"/>
+      <text x="640" y="142" class="v" fill="#f0d9d2">C# · PYTHON · JAVASCRIPT</text></g>
+  <g class="row" style="animation-delay:0.70s">
+      <text x="430" y="174" class="k">SPECIALTY</text><rect x="430" y="183" width="700" height="1" fill="#2c0a0d"/>
+      <text x="640" y="174" class="v" fill="#f0d9d2">UNITY · ECS · URP · SHADERS · VFX</text></g>
+  <g class="row" style="animation-delay:0.90s">
+      <text x="430" y="206" class="k">FRAMEWORKS</text><rect x="430" y="215" width="700" height="1" fill="#2c0a0d"/>
+      <text x="640" y="206" class="v" fill="#f0d9d2">ZENJECT · UNITASK · ADDRESSABLES</text></g>
+  <g class="row" style="animation-delay:1.10s">
+      <text x="430" y="238" class="k">TOOLS</text><rect x="430" y="247" width="700" height="1" fill="#2c0a0d"/>
+      <text x="640" y="238" class="v" fill="#f0d9d2">RIDER · GIT · CLOUD CI · SPINE</text></g>
+  <g class="row" style="animation-delay:1.30s">
+      <text x="430" y="270" class="k">CURRENT JOB</text><rect x="430" y="279" width="700" height="1" fill="#2c0a0d"/>
+      <text x="640" y="270" class="v" fill="#f0d9d2">STUDIO · FULL-TIME</text></g>
+  <g class="row" style="animation-delay:1.50s">
+      <text x="430" y="302" class="k">MINDSET</text><rect x="430" y="311" width="700" height="1" fill="#2c0a0d"/>
+      <text x="640" y="302" class="v" fill="#f0d9d2">ECS · DI · K-SYNDIKATE-STYLE</text></g>
+  <g class="row" style="animation-delay:1.70s">
+      <text x="430" y="334" class="k">STATUS</text><rect x="430" y="343" width="700" height="1" fill="#2c0a0d"/>
+      <text x="640" y="334" class="v" fill="#f0d9d2">RECURSION THAT NEVER ENDS <tspan class="rec" fill="#ff2b2b">↻</tspan></text></g>
+  <g class="row" style="animation-delay:1.90s">
+      <text x="430" y="366" class="k">CONTACT</text><rect x="430" y="375" width="700" height="1" fill="#2c0a0d"/>
+      <text x="640" y="366" class="v" fill="#f0d9d2">DISCORD  @Bicardine</text></g>
+  <g class="row" style="animation-delay:2.10s">
+      <text x="430" y="398" class="k">ARSENAL</text><rect x="430" y="407" width="700" height="1" fill="#2c0a0d"/>
+      <g clip-path="url(#tk)"><g class="tick">
+        <text x="640" y="398" class="v" fill="#f0d9d2" textLength="1595" lengthAdjust="spacing">DOTWEEN · ODIN · CINEMACHINE · NEW INPUT SYSTEM · MEMORY PROFILER · OPTIMIZATION · GRAPHICS API · AUTOMATED TESTING · GAMEANALYTICS · </text>
+        <text x="2235" y="398" class="v" fill="#f0d9d2" textLength="1595" lengthAdjust="spacing">DOTWEEN · ODIN · CINEMACHINE · NEW INPUT SYSTEM · MEMORY PROFILER · OPTIMIZATION · GRAPHICS API · AUTOMATED TESTING · GAMEANALYTICS · </text>
+      </g></g></g>
   <text x="1004" y="436" class="k" text-anchor="end">SIGNAL</text>
   <rect class="sb" x="1016" y="434" width="5" height="2" fill="#ff2b2b" style="animation-delay:-0.63s"/><rect class="sb" x="1024" y="432" width="5" height="4" fill="#ff2b2b" style="animation-delay:-0.78s"/><rect class="sb" x="1032" y="430" width="5" height="6" fill="#ff2b2b" style="animation-delay:-1.29s"/><rect class="sb" x="1040" y="428" width="5" height="8" fill="#ff2b2b" style="animation-delay:-0.65s"/><rect class="sb" x="1048" y="426" width="5" height="10" fill="#ff2b2b" style="animation-delay:-0.71s"/><rect class="sb" x="1056" y="424" width="5" height="12" fill="#ff2b2b" style="animation-delay:-0.82s"/><rect class="sb" x="1064" y="422" width="5" height="14" fill="#ff2b2b" style="animation-delay:-0.26s"/><rect class="sb" x="1072" y="420" width="5" height="16" fill="#ff2b2b" style="animation-delay:-0.72s"/><rect class="sb" x="1080" y="418" width="5" height="18" fill="#ff2b2b" style="animation-delay:-0.88s"/><rect class="sb" x="1088" y="416" width="5" height="20" fill="#ff2b2b" style="animation-delay:-1.11s"/><rect class="sb" x="1096" y="414" width="5" height="22" fill="#ff2b2b" style="animation-delay:-0.13s"/><rect class="sb" x="1104" y="412" width="5" height="24" fill="#ff2b2b" style="animation-delay:-0.42s"/><rect class="sb" x="1112" y="410" width="5" height="26" fill="#ff2b2b" style="animation-delay:-0.13s"/><rect class="sb" x="1120" y="408" width="5" height="28" fill="#ff2b2b" style="animation-delay:-1.13s"/></g>
   <rect class="grain" x="-40" y="-40" width="1280" height="540" filter="url(#noise)"/>
