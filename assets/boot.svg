@@ -1,56 +1,231 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="334" viewBox="0 0 1200 334">
+  <title>Bicardine · Incoming transmission</title>
+  <desc>A CRT displays a rolling build log, the station call sign and a radio waveform. The mast transmits BCD in Morse code.</desc>
   <defs>
-    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect y="2" width="4" height="2" fill="#000" opacity=".38"/></pattern>
-    <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient>
-    <radialGradient id="phos" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#2a0508"/><stop offset="1" stop-color="#070102"/></radialGradient>
-    <linearGradient id="band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff2b2b" stop-opacity="0"/><stop offset=".5" stop-color="#ff2b2b" stop-opacity=".09"/><stop offset="1" stop-color="#ff2b2b" stop-opacity="0"/></linearGradient>
-    <filter id="glow" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .2  0 0 0 0 .2  0 0 0 .09 0"/></filter>
-<clipPath id="scr"><rect x="10" y="10" width="1180" height="280" rx="20"/></clipPath>
-    <clipPath id="log"><rect x="40" y="38" width="700" height="104"/></clipPath>
-    <linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".15"/><stop offset=".45" stop-color="#fff"/></linearGradient>
-    <mask id="lm"><rect x="40" y="38" width="700" height="104" fill="url(#lf)"/></mask>
-    <linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#ff2b2b" stop-opacity="0"/><stop offset=".15" stop-color="#ff2b2b"/><stop offset=".85" stop-color="#ff2b2b"/><stop offset="1" stop-color="#ff2b2b" stop-opacity="0"/></linearGradient>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#45181b"/><stop offset=".19" stop-color="#210a0e"/>
+      <stop offset=".89" stop-color="#1b060a"/><stop offset="1" stop-color="#391317"/>
+    </linearGradient>
+    <radialGradient id="phosphor" cx=".49" cy=".48" r=".7">
+      <stop stop-color="#270609"/><stop offset=".66" stop-color="#100305"/><stop offset="1" stop-color="#070103"/>
+    </radialGradient>
+    <linearGradient id="sweep" x2="0" y2="1">
+      <stop stop-color="#ff8472" stop-opacity="0"/>
+      <stop offset=".93" stop-color="#ff6c5a" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#ff6c5a" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 3H4" stroke="#010002" stroke-width="1.3" opacity=".27"/>
+    </pattern>
+    <clipPath id="screen"><rect x="7" y="7" width="1186" height="320" rx="18"/></clipPath>
+    <linearGradient id="log-fade" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".23"/><stop offset=".46" stop-color="#fff"/>
+    </linearGradient>
+    <mask id="log-window" maskUnits="userSpaceOnUse" x="0" y="0" width="680" height="112">
+      <rect class="log-crop" width="680" height="112" fill="url(#log-fade)"/>
+    </mask>
+    <radialGradient id="beacon">
+      <stop stop-color="#fff8d8"/><stop offset=".16" stop-color="#ff4c29"/>
+      <stop offset="1" stop-color="#fd2024" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-10%" y="-50%" width="120%" height="200%">
+      <feGaussianBlur stdDeviation="4.3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <path id="trace" d="M0 0l11-2 8 3 12-1 6-5 9 2 7-6 10-1 12 4 9-3 10 5 9-1 6 6 12 3 8-2 15 3 13-1 8 2 14-1 10-5 7 3 8-5 9 2 12-2 14 2 8-2 6 8 5-11 5 16 6-27 4 17 7-7 8 6 5-3 3 2L300 0"/>
+    <g id="wave"><use href="#trace"/><use href="#trace" x="300"/><use href="#trace" x="600"/><use href="#trace" x="900"/><use href="#trace" x="1200"/></g>
+
+    <!-- Repeat only the leading viewport. The loop advances one 28-unit row per step. -->
+    <g id="head">
+      <text y="0">&gt; TICK ECS SYSTEMS ................ <tspan>60 HZ</tspan></text>
+      <text y="28">&gt; COFFEE LEVEL .................... <tspan fill="#ff2b2b">LOW</tspan></text>
+      <text y="56">&gt; DEPLOY BOT WEBHOOK .............. <tspan>200</tspan></text>
+      <text y="84">&gt; RIG SPINE SKELETON .............. <tspan>OK</tspan></text>
+    </g>
   </defs>
   <style>
-    .band { animation: band 7s linear infinite; }
-    @keyframes band { from { transform: translateY(-140px); } to { transform: translateY(620px); } }
-    .grain { animation: grain .5s steps(1) infinite; }
-    @keyframes grain { 0%{transform:translate(0,0)} 25%{transform:translate(-30px,12px)} 50%{transform:translate(18px,-20px)} 75%{transform:translate(-12px,-8px)} }
-    .blink { animation: blink 1.1s steps(1) infinite; }
-    @keyframes blink { 50% { opacity: 0; } }
-    .tcur { animation: blink .8s steps(1) infinite; }
-
-    .lg { font: 17px Consolas, 'DejaVu Sans Mono', 'Courier New', monospace; fill: #ff2b2b; }
-    .scroll { animation: scroll 99.45s steps(117) infinite; }
-    @keyframes scroll { to { transform: translateY(-3042px); } }
-    .title { font: 700 84px Consolas, 'DejaVu Sans Mono', 'Courier New', monospace; letter-spacing: 20px; fill: #ff2b2b; opacity: 0; animation: appear 1.2s .3s steps(6) forwards; }
-    @keyframes appear { 0%{opacity:0} 20%{opacity:.8} 35%{opacity:.1} 55%{opacity:1} 70%{opacity:.3} 100%{opacity:1} }
-    .sub { font: 15px Consolas, 'DejaVu Sans Mono', 'Courier New', monospace; letter-spacing: 6px; fill: #f0d9d2; opacity: 0; animation: fade 1s 1.2s forwards; }
-    @keyframes fade { to { opacity: .85; } }
-    .wv { animation: wv 3.2s linear infinite; }
-    .wv2 { animation: wv 5.5s linear infinite reverse; }
-    @keyframes wv { to { transform: translateX(-1200px); } }
-    .hud { font: 13px Consolas, 'DejaVu Sans Mono', 'Courier New', monospace; letter-spacing: 3px; fill: #a8282f; }
+    text { font-family: Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace; }
+    .log { font-size: 20px; fill: #ff6156; }
+    .log tspan:not([fill]) { fill: #ffe0ce; }
+    .receiver { font-size: 20px; font-weight: bold; letter-spacing: 2px; fill: #ff997e; }
+    .name { font-weight: bold; font-size: 96px; letter-spacing: 22px; fill: #ff3935; }
+    .domains { font-weight: bold; font-size: 21px; letter-spacing: 4px; fill: #ffdfce; }
+    .log-area { transform: translate(52px,27px); }
+    .antenna { transform: translate(950px,51px); }
+    @media (max-width: 620px) {
+      .log-crop { y: 28px; height: 84px; }
+      .log-area { transform: translate(45px,-18px) scale(1.35); }
+      .antenna { transform: translate(902px,49px) scale(1.3); }
+      .receiver { font-size: 28px; letter-spacing: 0; }
+      .name { font-size: 108px; }
+      .domains { font-size: 31px; letter-spacing: 3px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .commands { animation: scroll 99.45s steps(117) infinite; }
+      .sweep { animation: scan 7s linear infinite; }
+      .beacon { animation: bcd 10s steps(1) infinite; }
+      .cursor { animation: blink 1.18s steps(1) infinite; }
+      .carrier { animation: drift 3.2s linear infinite; }
+      .echo { animation: drift 5.5s linear infinite reverse; }
+    }
+    @keyframes scroll { to { transform: translateY(-3276px); } }
+    @keyframes drift { to { transform: translateX(-300px); } }
+    @keyframes blink { 50% { opacity: .16; } }
+    @keyframes scan { to { transform: translateY(448px); } }
+    /* One dot lasts 200 ms. The gaps between letters are three dots long. */
+    @keyframes bcd {
+      0%,8%,12%,16%,24%,32%,36%,44%,52%,60%,64% { opacity: 1; }
+      6%,10%,14%,18%,30%,34%,42%,46%,58%,62%,66% { opacity: .16; }
+    }
   </style>
-  <rect width="1200" height="300" rx="26" fill="#120607"/>
-  <rect x="10" y="10" width="1180" height="280" rx="20" fill="url(#phos)" stroke="#2b0d10" stroke-width="2"/>
-  <g clip-path="url(#scr)">
-  <g class="flick">
-  <g clip-path="url(#log)" mask="url(#lm)"><g class="scroll"><text x="60" y="58" class="lg" xml:space="preserve">&gt; TICK ECS SYSTEMS ................ <tspan fill="#f0d9d2">60 HZ</tspan></text><text x="60" y="84" class="lg" xml:space="preserve">&gt; COFFEE LEVEL .................... <tspan fill="#ff2b2b">LOW</tspan></text><text x="60" y="110" class="lg" xml:space="preserve">&gt; DEPLOY BOT WEBHOOK .............. <tspan fill="#f0d9d2">200</tspan></text><text x="60" y="136" class="lg" xml:space="preserve">&gt; RIG SPINE SKELETON .............. <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="162" class="lg" xml:space="preserve">&gt; RESOLVE DEPENDENCIES ............ <tspan fill="#f0d9d2">100 OK</tspan></text><text x="60" y="188" class="lg" xml:space="preserve">&gt; SYNC LOCALIZATION [EN/RU] ....... <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="214" class="lg" xml:space="preserve">&gt; LOAD ADDRESSABLES CATALOG ....... <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="240" class="lg" xml:space="preserve">&gt; START TELEGRAM BOT DAEMON ....... <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="266" class="lg" xml:space="preserve">&gt; MOCK SERVICES [NSUBSTITUTE] ..... <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="292" class="lg" xml:space="preserve">&gt; CI BUILD #4130 // WINDOWS ....... <tspan fill="#f0d9d2">PASSED</tspan></text><text x="60" y="318" class="lg" xml:space="preserve">&gt; REGISTER ECS SYSTEMS ............ <tspan fill="#f0d9d2">46 OK</tspan></text><text x="60" y="344" class="lg" xml:space="preserve">&gt; RUN EDITMODE TESTS .............. <tspan fill="#f0d9d2">222/222</tspan></text><text x="60" y="370" class="lg" xml:space="preserve">&gt; FETCH REMOTE BUNDLES ............ <tspan fill="#f0d9d2">25.1 MB</tspan></text><text x="60" y="396" class="lg" xml:space="preserve">&gt; MAP NEW INPUT ACTIONS ........... <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="422" class="lg" xml:space="preserve">&gt; BLEND CINEMACHINE CAMERAS ....... <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="448" class="lg" xml:space="preserve">&gt; FLUSH ANALYTICS EVENTS .......... <tspan fill="#f0d9d2">0.6K</tspan></text><text x="60" y="474" class="lg" xml:space="preserve">&gt; AWAIT UNITASK PIPELINE .......... <tspan fill="#f0d9d2">DONE</tspan></text><text x="60" y="500" class="lg" xml:space="preserve">&gt; COMPILE SHADERS [##########] .... <tspan fill="#f0d9d2">100%</tspan></text><text x="60" y="526" class="lg" xml:space="preserve">&gt; WARMUP SHADER VARIANTS .......... <tspan fill="#f0d9d2">1024</tspan></text><text x="60" y="552" class="lg" xml:space="preserve">&gt; RECURSION DEPTH ................. <tspan fill="#f0d9d2">∞</tspan></text><text x="60" y="578" class="lg" xml:space="preserve">&gt; GC ALLOC PER FRAME .............. <tspan fill="#f0d9d2">0 B</tspan></text><text x="60" y="604" class="lg" xml:space="preserve">&gt; SPAWN PYTHON WORKER ............. <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="630" class="lg" xml:space="preserve">&gt; BUILD ECS FILTERS ............... <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="656" class="lg" xml:space="preserve">&gt; BIND DI CONTAINER [ZENJECT] ..... <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="682" class="lg" xml:space="preserve">&gt; BUILD URP RENDERER .............. <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="708" class="lg" xml:space="preserve">&gt; CI BUILD #4131 // ANDROID ....... <tspan fill="#f0d9d2">PASSED</tspan></text><text x="60" y="734" class="lg" xml:space="preserve">&gt; RUN PLAYMODE TESTS .............. <tspan fill="#f0d9d2">76/76</tspan></text><text x="60" y="760" class="lg" xml:space="preserve">&gt; TWEEN UI [DOTWEEN] .............. <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="786" class="lg" xml:space="preserve">&gt; POOL DAMAGE POPUPS .............. <tspan fill="#f0d9d2">128</tspan></text><text x="60" y="812" class="lg" xml:space="preserve">&gt; GIT PUSH ORIGIN MAIN ............ <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="838" class="lg" xml:space="preserve">&gt; BUNDLE JS FRONTEND .............. <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="864" class="lg" xml:space="preserve">&gt; MOUNT /dev/memory ............... <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="890" class="lg" xml:space="preserve">&gt; CI BUILD #4132 // WEBGL ......... <tspan fill="#f0d9d2">PASSED</tspan></text><text x="60" y="916" class="lg" xml:space="preserve">&gt; LOAD UNITY RUNTIME .............. <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="942" class="lg" xml:space="preserve">&gt; PROFILE FRAME TIME .............. <tspan fill="#f0d9d2">14.0 MS</tspan></text><text x="60" y="968" class="lg" xml:space="preserve">&gt; RUN NUNIT SUITE ................. <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="994" class="lg" xml:space="preserve">&gt; BAKE VFX GRAPH: PORTAL .......... <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="1020" class="lg" xml:space="preserve">&gt; INCOMING TRANSMISSION ........... <tspan fill="#f0d9d2">RECEIVING</tspan></text><text x="60" y="1046" class="lg" xml:space="preserve">&gt; INIT ECS WORLD .................. <tspan fill="#f0d9d2">4096 ENTITIES</tspan></text><text x="60" y="1072" class="lg" xml:space="preserve">&gt; CI BUILD #4133 // WINDOWS ....... <tspan fill="#f0d9d2">PASSED</tspan></text><text x="60" y="1098" class="lg" xml:space="preserve">&gt; COMPILE SHADERS [##########] .... <tspan fill="#f0d9d2">100%</tspan></text><text x="60" y="1124" class="lg" xml:space="preserve">&gt; MOCK SERVICES [NSUBSTITUTE] ..... <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="1150" class="lg" xml:space="preserve">&gt; BUNDLE JS FRONTEND .............. <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="1176" class="lg" xml:space="preserve">&gt; POOL PARTICLES .................. <tspan fill="#f0d9d2">128</tspan></text><text x="60" y="1202" class="lg" xml:space="preserve">&gt; TICK ECS SYSTEMS ................ <tspan fill="#f0d9d2">60 HZ</tspan></text><text x="60" y="1228" class="lg" xml:space="preserve">&gt; RUN EDITMODE TESTS .............. <tspan fill="#f0d9d2">249/249</tspan></text><text x="60" y="1254" class="lg" xml:space="preserve">&gt; TWEEN UI [DOTWEEN] .............. <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="1280" class="lg" xml:space="preserve">&gt; SPAWN PYTHON WORKER ............. <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="1306" class="lg" xml:space="preserve">&gt; INCOMING TRANSMISSION ........... <tspan fill="#f0d9d2">RECEIVING</tspan></text><text x="60" y="1332" class="lg" xml:space="preserve">&gt; BLEND CINEMACHINE CAMERAS ....... <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="1358" class="lg" xml:space="preserve">&gt; LOAD ADDRESSABLES CATALOG ....... <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="1384" class="lg" xml:space="preserve">&gt; FLUSH ANALYTICS EVENTS .......... <tspan fill="#f0d9d2">0.8K</tspan></text><text x="60" y="1410" class="lg" xml:space="preserve">&gt; RESOLVE DEPENDENCIES ............ <tspan fill="#f0d9d2">133 OK</tspan></text><text x="60" y="1436" class="lg" xml:space="preserve">&gt; GC ALLOC PER FRAME .............. <tspan fill="#f0d9d2">0 B</tspan></text><text x="60" y="1462" class="lg" xml:space="preserve">&gt; RECURSION DEPTH ................. <tspan fill="#f0d9d2">∞</tspan></text><text x="60" y="1488" class="lg" xml:space="preserve">&gt; CI BUILD #4136 // ANDROID ....... <tspan fill="#f0d9d2">PASSED</tspan></text><text x="60" y="1514" class="lg" xml:space="preserve">&gt; RUN PLAYMODE TESTS .............. <tspan fill="#f0d9d2">64/64</tspan></text><text x="60" y="1540" class="lg" xml:space="preserve">&gt; AWAIT UNITASK PIPELINE .......... <tspan fill="#f0d9d2">DONE</tspan></text><text x="60" y="1566" class="lg" xml:space="preserve">&gt; BUILD ECS FILTERS ............... <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="1592" class="lg" xml:space="preserve">&gt; INIT ECS WORLD .................. <tspan fill="#f0d9d2">4096 ENTITIES</tspan></text><text x="60" y="1618" class="lg" xml:space="preserve">&gt; GIT PUSH ORIGIN MAIN ............ <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="1644" class="lg" xml:space="preserve">&gt; MAP NEW INPUT ACTIONS ........... <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="1670" class="lg" xml:space="preserve">&gt; BUILD URP RENDERER .............. <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="1696" class="lg" xml:space="preserve">&gt; PROFILE FRAME TIME .............. <tspan fill="#f0d9d2">11.5 MS</tspan></text><text x="60" y="1722" class="lg" xml:space="preserve">&gt; REGISTER ECS SYSTEMS ............ <tspan fill="#f0d9d2">37 OK</tspan></text><text x="60" y="1748" class="lg" xml:space="preserve">&gt; SYNC LOCALIZATION [EN/RU] ....... <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="1774" class="lg" xml:space="preserve">&gt; BIND DI CONTAINER [ZENJECT] ..... <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="1800" class="lg" xml:space="preserve">&gt; BAKE VFX GRAPH: SMOKE ........... <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="1826" class="lg" xml:space="preserve">&gt; COFFEE LEVEL .................... <tspan fill="#ff2b2b">LOW</tspan></text><text x="60" y="1852" class="lg" xml:space="preserve">&gt; RIG SPINE SKELETON .............. <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="1878" class="lg" xml:space="preserve">&gt; FETCH REMOTE BUNDLES ............ <tspan fill="#f0d9d2">28.5 MB</tspan></text><text x="60" y="1904" class="lg" xml:space="preserve">&gt; CI BUILD #4137 // WEBGL ......... <tspan fill="#f0d9d2">PASSED</tspan></text><text x="60" y="1930" class="lg" xml:space="preserve">&gt; RUN NUNIT SUITE ................. <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="1956" class="lg" xml:space="preserve">&gt; MOUNT /dev/memory ............... <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="1982" class="lg" xml:space="preserve">&gt; WARMUP SHADER VARIANTS .......... <tspan fill="#f0d9d2">4096</tspan></text><text x="60" y="2008" class="lg" xml:space="preserve">&gt; LOAD UNITY RUNTIME .............. <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="2034" class="lg" xml:space="preserve">&gt; DEPLOY BOT WEBHOOK .............. <tspan fill="#f0d9d2">200</tspan></text><text x="60" y="2060" class="lg" xml:space="preserve">&gt; START TELEGRAM BOT DAEMON ....... <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="2086" class="lg" xml:space="preserve">&gt; FLUSH ANALYTICS EVENTS .......... <tspan fill="#f0d9d2">1.1K</tspan></text><text x="60" y="2112" class="lg" xml:space="preserve">&gt; BUILD ECS FILTERS ............... <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="2138" class="lg" xml:space="preserve">&gt; MAP NEW INPUT ACTIONS ........... <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="2164" class="lg" xml:space="preserve">&gt; SYNC LOCALIZATION [EN/RU] ....... <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="2190" class="lg" xml:space="preserve">&gt; RESOLVE DEPENDENCIES ............ <tspan fill="#f0d9d2">109 OK</tspan></text><text x="60" y="2216" class="lg" xml:space="preserve">&gt; BIND DI CONTAINER [ZENJECT] ..... <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="2242" class="lg" xml:space="preserve">&gt; LOAD ADDRESSABLES CATALOG ....... <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="2268" class="lg" xml:space="preserve">&gt; COFFEE LEVEL .................... <tspan fill="#ff2b2b">LOW</tspan></text><text x="60" y="2294" class="lg" xml:space="preserve">&gt; INCOMING TRANSMISSION ........... <tspan fill="#f0d9d2">RECEIVING</tspan></text><text x="60" y="2320" class="lg" xml:space="preserve">&gt; CI BUILD #4139 // ANDROID ....... <tspan fill="#f0d9d2">PASSED</tspan></text><text x="60" y="2346" class="lg" xml:space="preserve">&gt; TWEEN UI [DOTWEEN] .............. <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="2372" class="lg" xml:space="preserve">&gt; RECURSION DEPTH ................. <tspan fill="#f0d9d2">∞</tspan></text><text x="60" y="2398" class="lg" xml:space="preserve">&gt; AWAIT UNITASK PIPELINE .......... <tspan fill="#f0d9d2">DONE</tspan></text><text x="60" y="2424" class="lg" xml:space="preserve">&gt; MOCK SERVICES [NSUBSTITUTE] ..... <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="2450" class="lg" xml:space="preserve">&gt; FETCH REMOTE BUNDLES ............ <tspan fill="#f0d9d2">19.8 MB</tspan></text><text x="60" y="2476" class="lg" xml:space="preserve">&gt; START TELEGRAM BOT DAEMON ....... <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="2502" class="lg" xml:space="preserve">&gt; CI BUILD #4140 // WINDOWS ....... <tspan fill="#f0d9d2">PASSED</tspan></text><text x="60" y="2528" class="lg" xml:space="preserve">&gt; BUNDLE JS FRONTEND .............. <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="2554" class="lg" xml:space="preserve">&gt; GC ALLOC PER FRAME .............. <tspan fill="#f0d9d2">0 B</tspan></text><text x="60" y="2580" class="lg" xml:space="preserve">&gt; BAKE VFX GRAPH: PORTAL .......... <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="2606" class="lg" xml:space="preserve">&gt; INIT ECS WORLD .................. <tspan fill="#f0d9d2">4096 ENTITIES</tspan></text><text x="60" y="2632" class="lg" xml:space="preserve">&gt; TICK ECS SYSTEMS ................ <tspan fill="#f0d9d2">60 HZ</tspan></text><text x="60" y="2658" class="lg" xml:space="preserve">&gt; RIG SPINE SKELETON .............. <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="2684" class="lg" xml:space="preserve">&gt; DEPLOY BOT WEBHOOK .............. <tspan fill="#f0d9d2">200</tspan></text><text x="60" y="2710" class="lg" xml:space="preserve">&gt; RUN NUNIT SUITE ................. <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="2736" class="lg" xml:space="preserve">&gt; WARMUP SHADER VARIANTS .......... <tspan fill="#f0d9d2">2048</tspan></text><text x="60" y="2762" class="lg" xml:space="preserve">&gt; GIT PUSH ORIGIN MAIN ............ <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="2788" class="lg" xml:space="preserve">&gt; MOUNT /dev/memory ............... <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="2814" class="lg" xml:space="preserve">&gt; BUILD URP RENDERER .............. <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="2840" class="lg" xml:space="preserve">&gt; POOL ENEMIES .................... <tspan fill="#f0d9d2">512</tspan></text><text x="60" y="2866" class="lg" xml:space="preserve">&gt; COMPILE SHADERS [##########] .... <tspan fill="#f0d9d2">100%</tspan></text><text x="60" y="2892" class="lg" xml:space="preserve">&gt; PROFILE FRAME TIME .............. <tspan fill="#f0d9d2">9.1 MS</tspan></text><text x="60" y="2918" class="lg" xml:space="preserve">&gt; BLEND CINEMACHINE CAMERAS ....... <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="2944" class="lg" xml:space="preserve">&gt; RUN PLAYMODE TESTS .............. <tspan fill="#f0d9d2">51/51</tspan></text><text x="60" y="2970" class="lg" xml:space="preserve">&gt; RUN EDITMODE TESTS .............. <tspan fill="#f0d9d2">222/222</tspan></text><text x="60" y="2996" class="lg" xml:space="preserve">&gt; LOAD UNITY RUNTIME .............. <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="3022" class="lg" xml:space="preserve">&gt; REGISTER ECS SYSTEMS ............ <tspan fill="#f0d9d2">28 OK</tspan></text><text x="60" y="3048" class="lg" xml:space="preserve">&gt; SPAWN PYTHON WORKER ............. <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="3074" class="lg" xml:space="preserve">&gt; CI BUILD #4141 // WEBGL ......... <tspan fill="#f0d9d2">PASSED</tspan></text><text x="60" y="3100" class="lg" xml:space="preserve">&gt; TICK ECS SYSTEMS ................ <tspan fill="#f0d9d2">60 HZ</tspan></text><text x="60" y="3126" class="lg" xml:space="preserve">&gt; COFFEE LEVEL .................... <tspan fill="#ff2b2b">LOW</tspan></text><text x="60" y="3152" class="lg" xml:space="preserve">&gt; DEPLOY BOT WEBHOOK .............. <tspan fill="#f0d9d2">200</tspan></text><text x="60" y="3178" class="lg" xml:space="preserve">&gt; RIG SPINE SKELETON .............. <tspan fill="#f0d9d2">OK</tspan></text><text x="60" y="3204" class="lg" xml:space="preserve">&gt; RESOLVE DEPENDENCIES ............ <tspan fill="#f0d9d2">100 OK</tspan></text></g></g>
-  <text x="1140" y="58" text-anchor="end" class="hud"><tspan class="blink" fill="#ff2b2b">●</tspan> REC  CH-07</text>
-  <text x="1140" y="80" text-anchor="end" class="hud">FREQ 1.0 kHz // SIGNAL</text>
-  <g text-anchor="middle" filter="url(#glow)">
-    <text x="600" y="212" class="title">BICARDINE</text>
-    <text x="600" y="244" class="sub">SOFTWARE // GAMES // APPS // BOTS // VFX</text>
-  </g>
-  <g filter="url(#glow)" opacity=".9" stroke-linejoin="round">
-    <polyline class="wv" points="0,271.9 6,271.9 12,271.5 18,272.4 24,273.9 30,273.7 36,271.6 42,270.0 48,270.9 54,273.3 60,274.7 66,274.4 72,274.3 78,275.7 84,277.6 90,277.2 96,274.3 102,270.9 108,269.3 114,268.6 120,266.8 126,263.7 132,261.6 138,262.1 144,264.1 150,265.1 156,264.1 162,263.0 168,263.6 174,264.7 180,264.0 186,261.2 192,258.8 198,258.8 204,260.5 210,261.5 216,261.4 222,262.1 228,265.3 234,269.4 240,271.9 246,271.9 252,271.5 258,272.4 264,273.9 270,273.7 276,271.6 282,270.0 288,270.9 294,273.3 300,274.7 306,274.4 312,274.3 318,275.7 324,277.6 330,277.2 336,274.3 342,270.9 348,269.3 354,268.6 360,266.8 366,263.7 372,261.6 378,262.1 384,264.1 390,265.1 396,264.1 402,263.0 408,263.6 414,264.7 420,264.0 426,261.2 432,258.8 438,258.8 444,260.5 450,261.5 456,261.4 462,262.1 468,265.3 474,269.4 480,271.9 486,271.9 492,271.5 498,272.4 504,273.9 510,273.7 516,271.6 522,270.0 528,270.9 534,273.3 540,274.7 546,274.4 552,274.3 558,275.7 564,277.6 570,277.2 576,274.3 582,270.9 588,269.3 594,268.6 600,266.8 606,263.7 612,261.6 618,262.1 624,264.1 630,265.1 636,264.1 642,263.0 648,263.6 654,264.7 660,264.0 666,261.2 672,258.8 678,258.8 684,260.5 690,261.5 696,261.4 702,262.1 708,265.3 714,269.4 720,271.9 726,271.9 732,271.5 738,272.4 744,273.9 750,273.7 756,271.6 762,270.0 768,270.9 774,273.3 780,274.7 786,274.4 792,274.3 798,275.7 804,277.6 810,277.2 816,274.3 822,270.9 828,269.3 834,268.6 840,266.8 846,263.7 852,261.6 858,262.1 864,264.1 870,265.1 876,264.1 882,263.0 888,263.6 894,264.7 900,264.0 906,261.2 912,258.8 918,258.8 924,260.5 930,261.5 936,261.4 942,262.1 948,265.3 954,269.4 960,271.9 966,271.9 972,271.5 978,272.4 984,273.9 990,273.7 996,271.6 1002,270.0 1008,270.9 1014,273.3 1020,274.7 1026,274.4 1032,274.3 1038,275.7 1044,277.6 1050,277.2 1056,274.3 1062,270.9 1068,269.3 1074,268.6 1080,266.8 1086,263.7 1092,261.6 1098,262.1 1104,264.1 1110,265.1 1116,264.1 1122,263.0 1128,263.6 1134,264.7 1140,264.0 1146,261.2 1152,258.8 1158,258.8 1164,260.5 1170,261.5 1176,261.4 1182,262.1 1188,265.3 1194,269.4 1200,271.9 1206,271.9 1212,271.5 1218,272.4 1224,273.9 1230,273.7 1236,271.6 1242,270.0 1248,270.9 1254,273.3 1260,274.7 1266,274.4 1272,274.3 1278,275.7 1284,277.6 1290,277.2 1296,274.3 1302,270.9 1308,269.3 1314,268.6 1320,266.8 1326,263.7 1332,261.6 1338,262.1 1344,264.1 1350,265.1 1356,264.1 1362,263.0 1368,263.6 1374,264.7 1380,264.0 1386,261.2 1392,258.8 1398,258.8 1404,260.5 1410,261.5 1416,261.4 1422,262.1 1428,265.3 1434,269.4 1440,271.9 1446,271.9 1452,271.5 1458,272.4 1464,273.9 1470,273.7 1476,271.6 1482,270.0 1488,270.9 1494,273.3 1500,274.7 1506,274.4 1512,274.3 1518,275.7 1524,277.6 1530,277.2 1536,274.3 1542,270.9 1548,269.3 1554,268.6 1560,266.8 1566,263.7 1572,261.6 1578,262.1 1584,264.1 1590,265.1 1596,264.1 1602,263.0 1608,263.6 1614,264.7 1620,264.0 1626,261.2 1632,258.8 1638,258.8 1644,260.5 1650,261.5 1656,261.4 1662,262.1 1668,265.3 1674,269.4 1680,271.9 1686,271.9 1692,271.5 1698,272.4 1704,273.9 1710,273.7 1716,271.6 1722,270.0 1728,270.9 1734,273.3 1740,274.7 1746,274.4 1752,274.3 1758,275.7 1764,277.6 1770,277.2 1776,274.3 1782,270.9 1788,269.3 1794,268.6 1800,266.8 1806,263.7 1812,261.6 1818,262.1 1824,264.1 1830,265.1 1836,264.1 1842,263.0 1848,263.6 1854,264.7 1860,264.0 1866,261.2 1872,258.8 1878,258.8 1884,260.5 1890,261.5 1896,261.4 1902,262.1 1908,265.3 1914,269.4 1920,271.9 1926,271.9 1932,271.5 1938,272.4 1944,273.9 1950,273.7 1956,271.6 1962,270.0 1968,270.9 1974,273.3 1980,274.7 1986,274.4 1992,274.3 1998,275.7 2004,277.6 2010,277.2 2016,274.3 2022,270.9 2028,269.3 2034,268.6 2040,266.8 2046,263.7 2052,261.6 2058,262.1 2064,264.1 2070,265.1 2076,264.1 2082,263.0 2088,263.6 2094,264.7 2100,264.0 2106,261.2 2112,258.8 2118,258.8 2124,260.5 2130,261.5 2136,261.4 2142,262.1 2148,265.3 2154,269.4 2160,271.9 2166,271.9 2172,271.5 2178,272.4 2184,273.9 2190,273.7 2196,271.6 2202,270.0 2208,270.9 2214,273.3 2220,274.7 2226,274.4 2232,274.3 2238,275.7 2244,277.6 2250,277.2 2256,274.3 2262,270.9 2268,269.3 2274,268.6 2280,266.8 2286,263.7 2292,261.6 2298,262.1 2304,264.1 2310,265.1 2316,264.1 2322,263.0 2328,263.6 2334,264.7 2340,264.0 2346,261.2 2352,258.8 2358,258.8 2364,260.5 2370,261.5 2376,261.4 2382,262.1 2388,265.3 2394,269.4 2400,271.9" fill="none" stroke="url(#fade)" stroke-width="2"/>
-    <polyline class="wv2" points="0,271.4 6,272.2 12,272.9 18,273.5 24,273.8 30,274.0 36,273.9 42,273.6 48,273.1 54,272.5 60,271.7 66,271.0 72,270.2 78,269.6 84,269.0 90,268.7 96,268.5 102,268.4 108,268.5 114,268.8 120,269.0 126,269.3 132,269.4 138,269.5 144,269.4 150,269.1 156,268.7 162,268.0 168,267.3 174,266.4 180,265.5 186,264.6 192,263.8 198,263.1 204,262.6 210,262.3 216,262.3 222,262.5 228,262.9 234,263.4 240,264.0 246,264.7 252,265.3 258,265.8 264,266.3 270,266.5 276,266.7 282,266.6 288,266.4 294,266.1 300,265.8 306,265.5 312,265.3 318,265.2 324,265.3 330,265.6 336,266.1 342,266.7 348,267.6 354,268.5 360,269.5 366,270.4 372,271.3 378,272.1 384,272.6 390,273.0 396,273.1 402,273.1 408,272.8 414,272.4 420,271.9 426,271.3 432,270.8 438,270.4 444,270.1 450,269.9 456,269.9 462,270.1 468,270.3 474,270.7 480,271.1 486,271.5 492,271.7 498,271.9 504,271.8 510,271.6 516,271.2 522,270.5 528,269.7 534,268.8 540,267.8 546,266.8 552,265.9 558,265.0 564,264.4 570,264.0 576,263.8 582,263.8 588,263.9 594,264.2 600,264.6 606,265.1 612,265.5 618,265.8 624,266.0 630,266.0 636,265.9 642,265.6 648,265.2 654,264.8 660,264.3 666,263.8 672,263.4 678,263.2 684,263.2 690,263.3 696,263.7 702,264.3 708,265.1 714,266.0 720,267.0 726,268.0 732,268.9 738,269.7 744,270.4 750,270.9 756,271.1 762,271.2 768,271.1 774,270.8 780,270.5 786,270.2 792,269.9 798,269.7 804,269.6 810,269.7 816,269.9 822,270.3 828,270.8 834,271.4 840,272.0 846,272.6 852,273.1 858,273.4 864,273.5 870,273.5 876,273.2 882,272.6 888,271.9 894,271.1 900,270.2 906,269.2 912,268.3 918,267.5 924,266.9 930,266.4 936,266.1 942,266.0 948,266.1 954,266.3 960,266.5 966,266.8 972,267.1 978,267.2 984,267.2 990,267.0 996,266.7 1002,266.2 1008,265.6 1014,264.9 1020,264.1 1026,263.4 1032,262.8 1038,262.4 1044,262.1 1050,262.1 1056,262.3 1062,262.7 1068,263.3 1074,264.1 1080,264.9 1086,265.8 1092,266.6 1098,267.4 1104,268.0 1110,268.4 1116,268.6 1122,268.7 1128,268.7 1134,268.5 1140,268.2 1146,268.0 1152,267.8 1158,267.7 1164,267.8 1170,268.0 1176,268.4 1182,269.0 1188,269.7 1194,270.5 1200,271.4 1206,272.2 1212,272.9 1218,273.5 1224,273.8 1230,274.0 1236,273.9 1242,273.6 1248,273.1 1254,272.5 1260,271.7 1266,271.0 1272,270.2 1278,269.6 1284,269.0 1290,268.7 1296,268.5 1302,268.4 1308,268.5 1314,268.8 1320,269.0 1326,269.3 1332,269.4 1338,269.5 1344,269.4 1350,269.1 1356,268.7 1362,268.0 1368,267.3 1374,266.4 1380,265.5 1386,264.6 1392,263.8 1398,263.1 1404,262.6 1410,262.3 1416,262.3 1422,262.5 1428,262.9 1434,263.4 1440,264.0 1446,264.7 1452,265.3 1458,265.8 1464,266.3 1470,266.5 1476,266.7 1482,266.6 1488,266.4 1494,266.1 1500,265.8 1506,265.5 1512,265.3 1518,265.2 1524,265.3 1530,265.6 1536,266.1 1542,266.7 1548,267.6 1554,268.5 1560,269.5 1566,270.4 1572,271.3 1578,272.1 1584,272.6 1590,273.0 1596,273.1 1602,273.1 1608,272.8 1614,272.4 1620,271.9 1626,271.3 1632,270.8 1638,270.4 1644,270.1 1650,269.9 1656,269.9 1662,270.1 1668,270.3 1674,270.7 1680,271.1 1686,271.5 1692,271.7 1698,271.9 1704,271.8 1710,271.6 1716,271.2 1722,270.5 1728,269.7 1734,268.8 1740,267.8 1746,266.8 1752,265.9 1758,265.0 1764,264.4 1770,264.0 1776,263.8 1782,263.8 1788,263.9 1794,264.2 1800,264.6 1806,265.1 1812,265.5 1818,265.8 1824,266.0 1830,266.0 1836,265.9 1842,265.6 1848,265.2 1854,264.8 1860,264.3 1866,263.8 1872,263.4 1878,263.2 1884,263.2 1890,263.3 1896,263.7 1902,264.3 1908,265.1 1914,266.0 1920,267.0 1926,268.0 1932,268.9 1938,269.7 1944,270.4 1950,270.9 1956,271.1 1962,271.2 1968,271.1 1974,270.8 1980,270.5 1986,270.2 1992,269.9 1998,269.7 2004,269.6 2010,269.7 2016,269.9 2022,270.3 2028,270.8 2034,271.4 2040,272.0 2046,272.6 2052,273.1 2058,273.4 2064,273.5 2070,273.5 2076,273.2 2082,272.6 2088,271.9 2094,271.1 2100,270.2 2106,269.2 2112,268.3 2118,267.5 2124,266.9 2130,266.4 2136,266.1 2142,266.0 2148,266.1 2154,266.3 2160,266.5 2166,266.8 2172,267.1 2178,267.2 2184,267.2 2190,267.0 2196,266.7 2202,266.2 2208,265.6 2214,264.9 2220,264.1 2226,263.4 2232,262.8 2238,262.4 2244,262.1 2250,262.1 2256,262.3 2262,262.7 2268,263.3 2274,264.1 2280,264.9 2286,265.8 2292,266.6 2298,267.4 2304,268.0 2310,268.4 2316,268.6 2322,268.7 2328,268.7 2334,268.5 2340,268.2 2346,268.0 2352,267.8 2358,267.7 2364,267.8 2370,268.0 2376,268.4 2382,269.0 2388,269.7 2394,270.5 2400,271.4" fill="none" stroke="#6b1015" stroke-width="1.4"/>
-  </g></g>
-  <rect class="grain" x="-40" y="-40" width="1280" height="380" filter="url(#noise)"/>
-  <rect width="1200" height="300" fill="url(#scan)"/>
-  <rect class="band" y="0" width="1200" height="120" fill="url(#band)"/>
-  <rect width="1200" height="300" fill="url(#vig)"/>
+  <rect width="1200" height="334" rx="23" fill="url(#glass)"/>
+  <g clip-path="url(#screen)">
+    <rect width="1200" height="334" fill="url(#phosphor)"/>
+    <g class="log-area">
+      <g mask="url(#log-window)">
+        <g transform="translate(0 21)" class="log" xml:space="preserve">
+          <g class="commands">
+            <use href="#head"/>
+            <text y="112">&gt; RESOLVE DEPENDENCIES ............ <tspan>100 OK</tspan></text>
+            <text y="140">&gt; SYNC LOCALIZATION [EN/RU] ....... <tspan>OK</tspan></text>
+            <text y="168">&gt; LOAD ADDRESSABLES CATALOG ....... <tspan>OK</tspan></text>
+            <text y="196">&gt; START TELEGRAM BOT DAEMON ....... <tspan>OK</tspan></text>
+            <text y="224">&gt; MOCK SERVICES [NSUBSTITUTE] ..... <tspan>OK</tspan></text>
+            <text y="252">&gt; CI BUILD #4130 // WINDOWS ....... <tspan>PASSED</tspan></text>
+            <text y="280">&gt; REGISTER ECS SYSTEMS ............ <tspan>46 OK</tspan></text>
+            <text y="308">&gt; RUN EDITMODE TESTS .............. <tspan>222/222</tspan></text>
+            <text y="336">&gt; FETCH REMOTE BUNDLES ............ <tspan>25.1 MB</tspan></text>
+            <text y="364">&gt; MAP NEW INPUT ACTIONS ........... <tspan>OK</tspan></text>
+            <text y="392">&gt; BLEND CINEMACHINE CAMERAS ....... <tspan>OK</tspan></text>
+            <text y="420">&gt; FLUSH ANALYTICS EVENTS .......... <tspan>0.6K</tspan></text>
+            <text y="448">&gt; AWAIT UNITASK PIPELINE .......... <tspan>DONE</tspan></text>
+            <text y="476">&gt; COMPILE SHADERS [##########] .... <tspan>100%</tspan></text>
+            <text y="504">&gt; WARMUP SHADER VARIANTS .......... <tspan>1024</tspan></text>
+            <text y="532">&gt; RECURSION DEPTH ................. <tspan>∞</tspan></text>
+            <text y="560">&gt; GC ALLOC PER FRAME .............. <tspan>0 B</tspan></text>
+            <text y="588">&gt; SPAWN PYTHON WORKER ............. <tspan>OK</tspan></text>
+            <text y="616">&gt; BUILD ECS FILTERS ............... <tspan>OK</tspan></text>
+            <text y="644">&gt; BIND DI CONTAINER [ZENJECT] ..... <tspan>OK</tspan></text>
+            <text y="672">&gt; BUILD URP RENDERER .............. <tspan>OK</tspan></text>
+            <text y="700">&gt; CI BUILD #4131 // ANDROID ....... <tspan>PASSED</tspan></text>
+            <text y="728">&gt; RUN PLAYMODE TESTS .............. <tspan>76/76</tspan></text>
+            <text y="756">&gt; TWEEN UI [DOTWEEN] .............. <tspan>OK</tspan></text>
+            <text y="784">&gt; POOL DAMAGE POPUPS .............. <tspan>128</tspan></text>
+            <text y="812">&gt; GIT PUSH ORIGIN MAIN ............ <tspan>OK</tspan></text>
+            <text y="840">&gt; BUNDLE JS FRONTEND .............. <tspan>OK</tspan></text>
+            <text y="868">&gt; MOUNT /dev/memory ............... <tspan>OK</tspan></text>
+            <text y="896">&gt; CI BUILD #4132 // WEBGL ......... <tspan>PASSED</tspan></text>
+            <text y="924">&gt; LOAD UNITY RUNTIME .............. <tspan>OK</tspan></text>
+            <text y="952">&gt; PROFILE FRAME TIME .............. <tspan>14.0 MS</tspan></text>
+            <text y="980">&gt; RUN NUNIT SUITE ................. <tspan>OK</tspan></text>
+            <text y="1008">&gt; BAKE VFX GRAPH: PORTAL .......... <tspan>OK</tspan></text>
+            <text y="1036">&gt; INCOMING TRANSMISSION ........... <tspan>RECEIVING</tspan></text>
+            <text y="1064">&gt; INIT ECS WORLD .................. <tspan>4096 ENTITIES</tspan></text>
+            <text y="1092">&gt; CI BUILD #4133 // WINDOWS ....... <tspan>PASSED</tspan></text>
+            <text y="1120">&gt; COMPILE SHADERS [##########] .... <tspan>100%</tspan></text>
+            <text y="1148">&gt; MOCK SERVICES [NSUBSTITUTE] ..... <tspan>OK</tspan></text>
+            <text y="1176">&gt; BUNDLE JS FRONTEND .............. <tspan>OK</tspan></text>
+            <text y="1204">&gt; POOL PARTICLES .................. <tspan>128</tspan></text>
+            <text y="1232">&gt; TICK ECS SYSTEMS ................ <tspan>60 HZ</tspan></text>
+            <text y="1260">&gt; RUN EDITMODE TESTS .............. <tspan>249/249</tspan></text>
+            <text y="1288">&gt; TWEEN UI [DOTWEEN] .............. <tspan>OK</tspan></text>
+            <text y="1316">&gt; SPAWN PYTHON WORKER ............. <tspan>OK</tspan></text>
+            <text y="1344">&gt; INCOMING TRANSMISSION ........... <tspan>RECEIVING</tspan></text>
+            <text y="1372">&gt; BLEND CINEMACHINE CAMERAS ....... <tspan>OK</tspan></text>
+            <text y="1400">&gt; LOAD ADDRESSABLES CATALOG ....... <tspan>OK</tspan></text>
+            <text y="1428">&gt; FLUSH ANALYTICS EVENTS .......... <tspan>0.8K</tspan></text>
+            <text y="1456">&gt; RESOLVE DEPENDENCIES ............ <tspan>133 OK</tspan></text>
+            <text y="1484">&gt; GC ALLOC PER FRAME .............. <tspan>0 B</tspan></text>
+            <text y="1512">&gt; RECURSION DEPTH ................. <tspan>∞</tspan></text>
+            <text y="1540">&gt; CI BUILD #4136 // ANDROID ....... <tspan>PASSED</tspan></text>
+            <text y="1568">&gt; RUN PLAYMODE TESTS .............. <tspan>64/64</tspan></text>
+            <text y="1596">&gt; AWAIT UNITASK PIPELINE .......... <tspan>DONE</tspan></text>
+            <text y="1624">&gt; BUILD ECS FILTERS ............... <tspan>OK</tspan></text>
+            <text y="1652">&gt; INIT ECS WORLD .................. <tspan>4096 ENTITIES</tspan></text>
+            <text y="1680">&gt; GIT PUSH ORIGIN MAIN ............ <tspan>OK</tspan></text>
+            <text y="1708">&gt; MAP NEW INPUT ACTIONS ........... <tspan>OK</tspan></text>
+            <text y="1736">&gt; BUILD URP RENDERER .............. <tspan>OK</tspan></text>
+            <text y="1764">&gt; PROFILE FRAME TIME .............. <tspan>11.5 MS</tspan></text>
+            <text y="1792">&gt; REGISTER ECS SYSTEMS ............ <tspan>37 OK</tspan></text>
+            <text y="1820">&gt; SYNC LOCALIZATION [EN/RU] ....... <tspan>OK</tspan></text>
+            <text y="1848">&gt; BIND DI CONTAINER [ZENJECT] ..... <tspan>OK</tspan></text>
+            <text y="1876">&gt; BAKE VFX GRAPH: SMOKE ........... <tspan>OK</tspan></text>
+            <text y="1904">&gt; COFFEE LEVEL .................... <tspan fill="#ff2b2b">LOW</tspan></text>
+            <text y="1932">&gt; RIG SPINE SKELETON .............. <tspan>OK</tspan></text>
+            <text y="1960">&gt; FETCH REMOTE BUNDLES ............ <tspan>28.5 MB</tspan></text>
+            <text y="1988">&gt; CI BUILD #4137 // WEBGL ......... <tspan>PASSED</tspan></text>
+            <text y="2016">&gt; RUN NUNIT SUITE ................. <tspan>OK</tspan></text>
+            <text y="2044">&gt; MOUNT /dev/memory ............... <tspan>OK</tspan></text>
+            <text y="2072">&gt; WARMUP SHADER VARIANTS .......... <tspan>4096</tspan></text>
+            <text y="2100">&gt; LOAD UNITY RUNTIME .............. <tspan>OK</tspan></text>
+            <text y="2128">&gt; DEPLOY BOT WEBHOOK .............. <tspan>200</tspan></text>
+            <text y="2156">&gt; START TELEGRAM BOT DAEMON ....... <tspan>OK</tspan></text>
+            <text y="2184">&gt; FLUSH ANALYTICS EVENTS .......... <tspan>1.1K</tspan></text>
+            <text y="2212">&gt; BUILD ECS FILTERS ............... <tspan>OK</tspan></text>
+            <text y="2240">&gt; MAP NEW INPUT ACTIONS ........... <tspan>OK</tspan></text>
+            <text y="2268">&gt; SYNC LOCALIZATION [EN/RU] ....... <tspan>OK</tspan></text>
+            <text y="2296">&gt; RESOLVE DEPENDENCIES ............ <tspan>109 OK</tspan></text>
+            <text y="2324">&gt; BIND DI CONTAINER [ZENJECT] ..... <tspan>OK</tspan></text>
+            <text y="2352">&gt; LOAD ADDRESSABLES CATALOG ....... <tspan>OK</tspan></text>
+            <text y="2380">&gt; COFFEE LEVEL .................... <tspan fill="#ff2b2b">LOW</tspan></text>
+            <text y="2408">&gt; INCOMING TRANSMISSION ........... <tspan>RECEIVING</tspan></text>
+            <text y="2436">&gt; CI BUILD #4139 // ANDROID ....... <tspan>PASSED</tspan></text>
+            <text y="2464">&gt; TWEEN UI [DOTWEEN] .............. <tspan>OK</tspan></text>
+            <text y="2492">&gt; RECURSION DEPTH ................. <tspan>∞</tspan></text>
+            <text y="2520">&gt; AWAIT UNITASK PIPELINE .......... <tspan>DONE</tspan></text>
+            <text y="2548">&gt; MOCK SERVICES [NSUBSTITUTE] ..... <tspan>OK</tspan></text>
+            <text y="2576">&gt; FETCH REMOTE BUNDLES ............ <tspan>19.8 MB</tspan></text>
+            <text y="2604">&gt; START TELEGRAM BOT DAEMON ....... <tspan>OK</tspan></text>
+            <text y="2632">&gt; CI BUILD #4140 // WINDOWS ....... <tspan>PASSED</tspan></text>
+            <text y="2660">&gt; BUNDLE JS FRONTEND .............. <tspan>OK</tspan></text>
+            <text y="2688">&gt; GC ALLOC PER FRAME .............. <tspan>0 B</tspan></text>
+            <text y="2716">&gt; BAKE VFX GRAPH: PORTAL .......... <tspan>OK</tspan></text>
+            <text y="2744">&gt; INIT ECS WORLD .................. <tspan>4096 ENTITIES</tspan></text>
+            <text y="2772">&gt; TICK ECS SYSTEMS ................ <tspan>60 HZ</tspan></text>
+            <text y="2800">&gt; RIG SPINE SKELETON .............. <tspan>OK</tspan></text>
+            <text y="2828">&gt; DEPLOY BOT WEBHOOK .............. <tspan>200</tspan></text>
+            <text y="2856">&gt; RUN NUNIT SUITE ................. <tspan>OK</tspan></text>
+            <text y="2884">&gt; WARMUP SHADER VARIANTS .......... <tspan>2048</tspan></text>
+            <text y="2912">&gt; GIT PUSH ORIGIN MAIN ............ <tspan>OK</tspan></text>
+            <text y="2940">&gt; MOUNT /dev/memory ............... <tspan>OK</tspan></text>
+            <text y="2968">&gt; BUILD URP RENDERER .............. <tspan>OK</tspan></text>
+            <text y="2996">&gt; POOL ENEMIES .................... <tspan>512</tspan></text>
+            <text y="3024">&gt; COMPILE SHADERS [##########] .... <tspan>100%</tspan></text>
+            <text y="3052">&gt; PROFILE FRAME TIME .............. <tspan>9.1 MS</tspan></text>
+            <text y="3080">&gt; BLEND CINEMACHINE CAMERAS ....... <tspan>OK</tspan></text>
+            <text y="3108">&gt; RUN PLAYMODE TESTS .............. <tspan>51/51</tspan></text>
+            <text y="3136">&gt; RUN EDITMODE TESTS .............. <tspan>222/222</tspan></text>
+            <text y="3164">&gt; LOAD UNITY RUNTIME .............. <tspan>OK</tspan></text>
+            <text y="3192">&gt; REGISTER ECS SYSTEMS ............ <tspan>28 OK</tspan></text>
+            <text y="3220">&gt; SPAWN PYTHON WORKER ............. <tspan>OK</tspan></text>
+            <text y="3248">&gt; CI BUILD #4141 // WEBGL ......... <tspan>PASSED</tspan></text>
+            <use href="#head" y="3276"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g class="antenna" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-19-19a27 27 0 0 0 0 38M19-19a27 27 0 0 1 0 38" stroke="#9e2c29" stroke-width="2.5"/>
+      <path d="M-11-11a16 16 0 0 0 0 22M11-11a16 16 0 0 1 0 22" stroke="#ff5343" stroke-width="3"/>
+      <path d="M-16 54L-3 15H3L16 54M0 0V15M-7 15H7" stroke="#eb5040" stroke-width="3"/>
+      <path d="M-16 54L11 39L-7 27H7L-11 39L16 54M-11 39H11" stroke="#bf3631" stroke-width="2"/>
+      <circle r="4" fill="#fb4537"/>
+      <circle class="beacon" r="16" fill="url(#beacon)"/>
+    </g>
+    <g class="receiver" text-anchor="end">
+      <text x="1147" y="60"><tspan class="cursor" fill="#ff4339">●</tspan> REC  CH-07</text>
+      <text x="1147" y="96">1.067 kHz</text>
+    </g>
+    <g text-anchor="middle">
+      <text x="611" y="222" class="name" filter="url(#glow)">BICARDINE</text>
+      <text x="600" y="265" class="domains">SOFTWARE // GAMES // APPS // BOTS // VFX</text>
+    </g>
+    <path d="M41 178h108m-108 11h64M1051 178h108m-64 11h64" stroke="#752020" stroke-width="2"/>
+    <g transform="translate(0 299)" stroke-linejoin="round" fill="none">
+      <g transform="scale(1 -.8)"><use href="#wave" class="echo" stroke="#82191b" stroke-width="1.6"/></g>
+      <use href="#wave" class="carrier" stroke="#ff3d38" stroke-width="2.3" filter="url(#glow)"/>
+    </g>
+    <rect width="1200" height="334" fill="url(#scanlines)"/>
+    <rect class="sweep" width="1200" height="84" y="-84" fill="url(#sweep)"/>
   </g>
 </svg>

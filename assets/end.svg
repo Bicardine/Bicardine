@@ -1,34 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="130" viewBox="0 0 1200 130">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="114" viewBox="0 0 1200 114">
+  <title>End of transmission · Awaiting next signal</title>
   <defs>
-    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect y="2" width="4" height="2" fill="#000" opacity=".38"/></pattern>
-    <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient>
-    <radialGradient id="phos" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#2a0508"/><stop offset="1" stop-color="#070102"/></radialGradient>
-    <linearGradient id="band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff2b2b" stop-opacity="0"/><stop offset=".5" stop-color="#ff2b2b" stop-opacity=".09"/><stop offset="1" stop-color="#ff2b2b" stop-opacity="0"/></linearGradient>
-    <filter id="glow" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .2  0 0 0 0 .2  0 0 0 .09 0"/></filter>
-<clipPath id="scr"><rect x="10" y="10" width="1180" height="110" rx="20"/></clipPath><clipPath id="etc0"><rect x="408" y="50.0" width="0" height="30.0"><animate attributeName="width" dur="8.40s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.00714;0.01429;0.02143;0.02857;0.03571;0.04286;0.05;0.05714;0.06429;0.07143;0.07857;0.08571;0.09286;0.1;0.10714;0.11429;0.12143;0.12857;0.13571;0.14286;0.15;0.15714;0.45476" values="0.0;12.0;24.0;36.0;48.0;60.0;72.0;84.0;96.0;108.0;120.0;132.0;144.0;156.0;168.0;180.0;192.0;204.0;216.0;228.0;240.0;252.0;264.0;0.0"/></rect></clipPath><clipPath id="etc1"><rect x="408" y="50.0" width="0" height="30.0"><animate attributeName="width" dur="8.40s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.50357;0.51071;0.51786;0.525;0.53214;0.53929;0.54643;0.55357;0.56071;0.56786;0.575;0.58214;0.58929;0.59643;0.60357;0.61071;0.61786;0.625;0.63214;0.63929;0.64643;0.65357;0.66071;0.95833" values="0.0;12.0;24.0;36.0;48.0;60.0;72.0;84.0;96.0;108.0;120.0;132.0;144.0;156.0;168.0;180.0;192.0;204.0;216.0;228.0;240.0;252.0;264.0;276.0;0.0"/></rect></clipPath></defs>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#45181b"/><stop offset=".19" stop-color="#210a0e"/>
+      <stop offset=".89" stop-color="#1b060a"/><stop offset="1" stop-color="#391317"/>
+    </linearGradient>
+    <radialGradient id="phosphor" cx=".49" cy=".48" r=".7">
+      <stop stop-color="#270609"/><stop offset=".66" stop-color="#100305"/><stop offset="1" stop-color="#070103"/>
+    </radialGradient>
+    <linearGradient id="sweep" x2="0" y2="1">
+      <stop stop-color="#ff8472" stop-opacity="0"/>
+      <stop offset=".93" stop-color="#ff6c5a" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#ff6c5a" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 3H4" stroke="#010002" stroke-width="1.3" opacity=".27"/>
+    </pattern>
+    <clipPath id="screen"><rect x="7" y="7" width="1186" height="100" rx="15"/></clipPath>
+    <clipPath id="type"><rect class="reveal" y="-25" width="368" height="32"/></clipPath>
+    <filter id="glow" x="-4%" y="-70%" width="108%" height="240%">
+      <feGaussianBlur stdDeviation="3.2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <path id="ecg" pathLength="100" d="M0 85H556l8-5 7 5h9l7-21 9 37 10-28 6 16 6-4H1200"/>
+  </defs>
   <style>
-    .band { animation: band 7s linear infinite; }
-    @keyframes band { from { transform: translateY(-140px); } to { transform: translateY(620px); } }
-    .grain { animation: grain .5s steps(1) infinite; }
-    @keyframes grain { 0%{transform:translate(0,0)} 25%{transform:translate(-30px,12px)} 50%{transform:translate(18px,-20px)} 75%{transform:translate(-12px,-8px)} }
-    .blink { animation: blink 1.1s steps(1) infinite; }
-    @keyframes blink { 50% { opacity: 0; } }
-    .tcur { animation: blink .8s steps(1) infinite; }
-
-    .ecg { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: ecg 2.6s linear infinite; }
-    @keyframes ecg { to { stroke-dashoffset: -1200; } }
+    text { font: bold 26px Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace; fill: #ff6254; }
+    .waiting { display: none; }
+    .cursor { fill: #ff4138; }
+    .caret { transform: translateX(368px); }
+    .line { transform: translate(600px,54px); }
+    @media (max-width: 620px) {
+      .line { transform: translate(600px,58px) scale(1.7); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .sweep { animation: sweep 7s linear infinite; }
+      .pulse { animation: pulse 3.2s linear infinite; stroke-dasharray: 21 79; }
+      .cursor { animation: blink .82s steps(1) infinite; }
+      .closing { animation: message 9s steps(1) infinite; }
+      .waiting { display: inline; animation: message 9s -4.5s steps(1) infinite; }
+      .reveal { animation: type 4.5s steps(23) infinite; }
+      .caret { animation: follow 4.5s steps(23) infinite; }
+    }
+    @keyframes sweep { to { transform: translateY(229px); } }
+    @keyframes blink { 50% { opacity: .14; } }
+    @keyframes pulse { to { stroke-dashoffset: -100; } }
+    @keyframes message { 0% { opacity: 1; } 50% { opacity: 0; } }
+    @keyframes type { 0% { transform: scaleX(0); } 31%,100% { transform: scaleX(1); } }
+    @keyframes follow { 0% { transform: translateX(0); } 31%,100% { transform: translateX(368px); } }
   </style>
-  <rect width="1200" height="130" rx="26" fill="#120607"/>
-  <rect x="10" y="10" width="1180" height="110" rx="20" fill="url(#phos)" stroke="#2b0d10" stroke-width="2"/>
-  <g clip-path="url(#scr)">
-  <g class="flick"><text x="410" y="72" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="20" font-weight="400" textLength="264.0" lengthAdjust="spacingAndGlyphs" xml:space="preserve" clip-path="url(#etc0)"><tspan fill="#ff2b2b">// END OF TRANSMISSION</tspan></text>
-  <text x="410" y="72" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="20" font-weight="400" textLength="276.0" lengthAdjust="spacingAndGlyphs" xml:space="preserve" clip-path="url(#etc1)"><tspan fill="#ff2b2b">// AWAITING NEXT SIGNAL</tspan></text>
-  <rect class="tcur" x="410" y="55.0" width="9.6" height="21.0" fill="#ff2b2b"><animate attributeName="x" dur="8.40s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.00714;0.01429;0.02143;0.02857;0.03571;0.04286;0.05;0.05714;0.06429;0.07143;0.07857;0.08571;0.09286;0.1;0.10714;0.11429;0.12143;0.12857;0.13571;0.14286;0.15;0.15714;0.45476;0.50357;0.51071;0.51786;0.525;0.53214;0.53929;0.54643;0.55357;0.56071;0.56786;0.575;0.58214;0.58929;0.59643;0.60357;0.61071;0.61786;0.625;0.63214;0.63929;0.64643;0.65357;0.66071;0.95833" values="412.0;424.0;436.0;448.0;460.0;472.0;484.0;496.0;508.0;520.0;532.0;544.0;556.0;568.0;580.0;592.0;604.0;616.0;628.0;640.0;652.0;664.0;676.0;412.0;424.0;436.0;448.0;460.0;472.0;484.0;496.0;508.0;520.0;532.0;544.0;556.0;568.0;580.0;592.0;604.0;616.0;628.0;640.0;652.0;664.0;676.0;688.0;412.0"/><animate attributeName="y" dur="8.40s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.00714;0.01429;0.02143;0.02857;0.03571;0.04286;0.05;0.05714;0.06429;0.07143;0.07857;0.08571;0.09286;0.1;0.10714;0.11429;0.12143;0.12857;0.13571;0.14286;0.15;0.15714;0.45476;0.50357;0.51071;0.51786;0.525;0.53214;0.53929;0.54643;0.55357;0.56071;0.56786;0.575;0.58214;0.58929;0.59643;0.60357;0.61071;0.61786;0.625;0.63214;0.63929;0.64643;0.65357;0.66071;0.95833" values="55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0;55.0"/></rect>
-  <path class="ecg" d="M0 105 H520 L540 105 L548 80 L556 122 L564 92 L572 108 L580 105 H1200" fill="none" stroke="#ff2b2b" stroke-width="2" filter="url(#glow)"/></g>
-  <rect class="grain" x="-40" y="-40" width="1280" height="210" filter="url(#noise)"/>
-  <rect width="1200" height="130" fill="url(#scan)"/>
-  <rect class="band" y="0" width="1200" height="120" fill="url(#band)"/>
-  <rect width="1200" height="130" fill="url(#vig)"/>
+  <rect width="1200" height="114" rx="20" fill="url(#glass)"/>
+  <g clip-path="url(#screen)">
+    <rect width="1200" height="114" fill="url(#phosphor)"/>
+    <g class="line">
+      <g transform="translate(-184 0)">
+        <g clip-path="url(#type)">
+          <text class="closing" textLength="368" lengthAdjust="spacingAndGlyphs">// END OF TRANSMISSION</text>
+          <text class="waiting" textLength="368" lengthAdjust="spacingAndGlyphs">// AWAITING NEXT SIGNAL</text>
+        </g>
+        <g class="caret"><rect class="cursor" x="3" y="-21" width="11" height="24"/></g>
+      </g>
+    </g>
+    <g fill="none" stroke-linejoin="round">
+      <use href="#ecg" stroke="#74191a" stroke-width="2"/>
+      <use href="#ecg" class="pulse" stroke="#ff3d38" stroke-width="2.8" filter="url(#glow)"/>
+    </g>
+    <rect width="1200" height="114" fill="url(#scanlines)"/>
+    <rect class="sweep" width="1200" height="84" y="-84" fill="url(#sweep)"/>
   </g>
 </svg>
