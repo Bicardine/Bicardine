@@ -8,7 +8,13 @@
       text { font-size: clamp(9px,16vw,13px); letter-spacing: 0; transform: translateY(36px); }
     }
   </style>
-  <rect x="1%" y="2.5" width="98%" height="39" rx="6" fill="#1b070a" stroke="#8f3232"/>
+  <svg x="1%" width="98%" height="44" viewBox="0 0 260 44" preserveAspectRatio="none">
+    <path d="M11 3L89 2.5Q173 4 248 3Q258 2 258 10L257 34Q257 41 250 41
+      Q176 40 134 41L33 41L9 40Q2 41 2 34L3 10Q3 3 11 3Z"
+      fill="#180608" stroke="#8d2d2b" vector-effect="non-scaling-stroke"/>
+    <path fill="#bc4032" d="M2 14Q2 0 13 2L47 4L13 3Q4 3 4 9ZM1 20Q-1 43 9 41L64 42L11 39Q4 40 4 33Z
+      M104 2L155 3L127 4ZM200 40L249 42Q261 43 258 26L256 33Q256 41 246 40Z"/>
+  </svg>
   <g style="transform:translateX(50%)">
     <g class="icon" fill="none" stroke="#ff594d" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
       <path d="m2 11 20-8-4 18-7-5-3 3-.8-5.8L2 11Zm5.2 2.2L17 7.5 11 16m-3 3 1.5-5 7.5-6.5"/>

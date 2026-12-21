@@ -2,10 +2,11 @@
   <title>Bicardine · Incoming transmission</title>
   <desc>A CRT displays a rolling build log, the station call sign and a radio waveform. The mast transmits BCD in Morse code.</desc>
   <defs>
-    <linearGradient id="glass" x2="0" y2="1">
-      <stop stop-color="#45181b"/><stop offset=".19" stop-color="#210a0e"/>
-      <stop offset=".89" stop-color="#1b060a"/><stop offset="1" stop-color="#391317"/>
-    </linearGradient>
+    <!-- The glass and the lip share the same slightly bowed edge. -->
+    <path id="glass" d="M25 10Q116 7 241 9T498 8Q673 11 817 9T1040 10L1171 8
+      Q1191 7 1190 24C1194 99 1188 185 1191 249L1189 310Q1190 325 1174 324
+      C1017 322 940 327 766 324Q569 322 386 325L171 323Q85 326 23 324
+      Q8 324 10 307L8 222Q12 121 9 57L10 23Q10 10 25 10Z"/>
     <radialGradient id="phosphor" cx=".49" cy=".48" r=".7">
       <stop stop-color="#270609"/><stop offset=".66" stop-color="#100305"/><stop offset="1" stop-color="#070103"/>
     </radialGradient>
@@ -14,10 +15,18 @@
       <stop offset=".93" stop-color="#ff6c5a" stop-opacity=".05"/>
       <stop offset="1" stop-color="#ff6c5a" stop-opacity="0"/>
     </linearGradient>
+    <!-- A small, static grain tile keeps the texture independent of the animated sweep. -->
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="1" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 .28  0 0 0 0 .2  0 0 0 .25 -.115"/>
+    </filter>
+    <pattern id="dust" width="109" height="89" patternUnits="userSpaceOnUse">
+      <rect width="109" height="89" filter="url(#grain)"/>
+    </pattern>
     <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
       <path d="M0 3H4" stroke="#010002" stroke-width="1.3" opacity=".27"/>
     </pattern>
-    <clipPath id="screen"><rect x="7" y="7" width="1186" height="320" rx="18"/></clipPath>
+    <clipPath id="screen"><use href="#glass"/></clipPath>
     <linearGradient id="log-fade" x2="0" y2="1">
       <stop stop-color="#fff" stop-opacity=".23"/><stop offset=".46" stop-color="#fff"/>
     </linearGradient>
@@ -78,7 +87,7 @@
       6%,10%,14%,18%,30%,34%,42%,46%,58%,62%,66% { opacity: .16; }
     }
   </style>
-  <rect width="1200" height="334" rx="23" fill="url(#glass)"/>
+  <use href="#glass" fill="#140507" stroke="#140507" stroke-width="14"/>
   <g clip-path="url(#screen)">
     <rect width="1200" height="334" fill="url(#phosphor)"/>
     <g class="log-area">
@@ -220,12 +229,26 @@
       <text x="611" y="222" class="name" filter="url(#glow)">BICARDINE</text>
       <text x="600" y="265" class="domains">SOFTWARE // GAMES // APPS // BOTS // VFX</text>
     </g>
-    <path d="M41 178h108m-108 11h64M1051 178h108m-64 11h64" stroke="#752020" stroke-width="2"/>
+    <path d="M40 178Q83 175 151 178L45 180ZM42 190L107 187L101 190Z
+      M1048 178Q1100 176 1159 178L1155 180ZM1091 189L1157 188L1161 191Z" fill="#902724"/>
     <g transform="translate(0 299)" stroke-linejoin="round" fill="none">
       <g transform="scale(1 -.8)"><use href="#wave" class="echo" stroke="#82191b" stroke-width="1.6"/></g>
       <use href="#wave" class="carrier" stroke="#ff3d38" stroke-width="2.3" filter="url(#glow)"/>
     </g>
     <rect width="1200" height="334" fill="url(#scanlines)"/>
+    <rect width="1200" height="334" fill="url(#dust)" opacity=".75"/>
     <rect class="sweep" width="1200" height="84" y="-84" fill="url(#sweep)"/>
   </g>
+  <use href="#glass" fill="none" stroke="#521819" stroke-width="1.8"/>
+  <path fill="#96302a" d="M7 68Q5 13 14 10Q23 5 126 7L27 11Q12 10 11 25Z
+    M149 9L303 10L175 12ZM904 6L943 7L819 8Z
+    M1138 10Q1187 3 1190 13Q1195 23 1192 95L1189 23Q1189 10 1174 10Z
+    M1193 182L1190 262L1189 213ZM1188 280Q1197 325 1178 326L1052 324L1170 323Q1188 325 1188 309Z
+    M895 326L771 322L744 324ZM438 324L347 327L293 325Z
+    M11 256L12 310Q9 323 31 323L97 326Q6 332 8 313Z"/>
+  <path fill="none" stroke="#be4536" stroke-linecap="round" opacity=".8"
+    d="M5 22Q6 5 39 5L71 4M15 14L83 11M5 243L7 304M63 329L197 325
+       M1048 6L1178 5M1195 33L1193 70M1186 295L1185 318L1152 321"/>
+  <path stroke="#db674b" stroke-width="1.45" opacity=".76"
+    d="M24 6L20 14M30 7L26 13M34 7L31 12M1187 310L1194 304M1185 317L1194 308M1185 322L1193 316M1186 326L1194 320M1191 326L1195 323"/>
 </svg>

@@ -1,10 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="114" viewBox="0 0 1200 114">
   <title>End of transmission · Awaiting next signal</title>
   <defs>
-    <linearGradient id="glass" x2="0" y2="1">
-      <stop stop-color="#45181b"/><stop offset=".19" stop-color="#210a0e"/>
-      <stop offset=".89" stop-color="#1b060a"/><stop offset="1" stop-color="#391317"/>
-    </linearGradient>
+    <path id="glass" d="M24 9Q174 7 295 9L538 8Q727 11 913 8L1176 9Q1192 8 1190 25
+      L1191 92Q1190 105 1174 104L974 106Q873 103 703 105L483 106Q212 102 25 105
+      Q9 106 9 93L10 23Q9 9 24 9Z"/>
     <radialGradient id="phosphor" cx=".49" cy=".48" r=".7">
       <stop stop-color="#270609"/><stop offset=".66" stop-color="#100305"/><stop offset="1" stop-color="#070103"/>
     </radialGradient>
@@ -13,10 +12,18 @@
       <stop offset=".93" stop-color="#ff6c5a" stop-opacity=".05"/>
       <stop offset="1" stop-color="#ff6c5a" stop-opacity="0"/>
     </linearGradient>
+    <!-- A small, static grain tile keeps the texture independent of the animated sweep. -->
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="1" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 .28  0 0 0 0 .2  0 0 0 .25 -.115"/>
+    </filter>
+    <pattern id="dust" width="109" height="89" patternUnits="userSpaceOnUse">
+      <rect width="109" height="89" filter="url(#grain)"/>
+    </pattern>
     <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
       <path d="M0 3H4" stroke="#010002" stroke-width="1.3" opacity=".27"/>
     </pattern>
-    <clipPath id="screen"><rect x="7" y="7" width="1186" height="100" rx="15"/></clipPath>
+    <clipPath id="screen"><use href="#glass"/></clipPath>
     <clipPath id="type"><rect class="reveal" y="-25" width="368" height="32"/></clipPath>
     <filter id="glow" x="-4%" y="-70%" width="108%" height="240%">
       <feGaussianBlur stdDeviation="3.2" result="blur"/>
@@ -49,7 +56,7 @@
     @keyframes type { 0% { transform: scaleX(0); } 31%,100% { transform: scaleX(1); } }
     @keyframes follow { 0% { transform: translateX(0); } 31%,100% { transform: translateX(368px); } }
   </style>
-  <rect width="1200" height="114" rx="20" fill="url(#glass)"/>
+  <use href="#glass" fill="#140507" stroke="#140507" stroke-width="14"/>
   <g clip-path="url(#screen)">
     <rect width="1200" height="114" fill="url(#phosphor)"/>
     <g class="line">
@@ -66,6 +73,19 @@
       <use href="#ecg" class="pulse" stroke="#ff3d38" stroke-width="2.8" filter="url(#glow)"/>
     </g>
     <rect width="1200" height="114" fill="url(#scanlines)"/>
+    <rect width="1200" height="114" fill="url(#dust)" opacity=".75"/>
     <rect class="sweep" width="1200" height="84" y="-84" fill="url(#sweep)"/>
   </g>
+  <use href="#glass" fill="none" stroke="#521819" stroke-width="1.8"/>
+  <path fill="#96302a" d="M8 57Q5 8 17 9L119 7L26 11Q11 10 11 24Z
+    M261 8L423 10L283 11ZM781 9L803 7L902 8Z
+    M1073 10L1175 7Q1196 7 1191 61L1188 24Q1188 10 1173 11Z
+    M1192 71Q1196 108 1170 106L1047 104L1176 103Q1189 101 1189 89Z
+    M809 104L713 107L679 105ZM389 104L242 106L208 104Z
+    M8 66L12 93Q11 104 32 103L129 105Q11 111 9 99Z"/>
+  <path fill="none" stroke="#be4536" stroke-linecap="round" opacity=".8"
+    d="M5 40Q5 7 22 6L63 5M14 15L88 11M5 77Q2 109 40 109L74 108
+       M1126 109L1183 107M1184 101L1187 66M1194 29L1190 9L1132 5"/>
+  <path stroke="#db674b" stroke-width="1.45" opacity=".76"
+    d="M18 5L11 14M24 4L17 14M30 6L24 13M35 6L30 12M1194 71L1186 77M1194 75L1187 81M1194 79L1188 85"/>
 </svg>
